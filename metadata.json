@@ -1,0 +1,6 @@
+{
+  "name": "StudyHub",
+  "description": "Collaborative academic platform for students to share notes, organize study groups, book sessions, and chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
