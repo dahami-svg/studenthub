@@ -8,6 +8,8 @@ import { FlashcardsView } from './components/FlashcardsView';
 import { FocusTimerView } from './components/FocusTimerView';
 import { CreateModal } from './components/CreateModal';
 import { SearchModal } from './components/SearchModal';
+import { LoginPage } from './components/LoginPage';
+import { SignupPage } from './components/SignupPage';
 
 import {
   INITIAL_USER,
@@ -34,7 +36,10 @@ import {
   StudySessionLog
 } from './types';
 
+type AuthPage = 'login' | 'signup' | 'app';
+
 export default function App() {
+  const [authPage, setAuthPage] = useState<AuthPage>('login');
   const [user, setUser] = useState<UserProfile>(INITIAL_USER);
   const [notes, setNotes] = useState<NoteItem[]>(INITIAL_NOTES);
   const [groups, setGroups] = useState<StudyGroup[]>(INITIAL_STUDY_GROUPS);
@@ -254,9 +259,31 @@ export default function App() {
     }));
   };
 
+  const handleLogin = (email: string, _password: string) => {
+    setUser(u => ({ ...u, email }));
+    setAuthPage('app');
+  };
+
+  const handleSignup = (name: string, email: string, _password: string, university: string) => {
+    setUser(u => ({ ...u, name, email, university }));
+    setAuthPage('app');
+  };
+
+  const handleLogout = () => {
+    setAuthPage('signup');
+  };
+
+  if (authPage === 'login') {
+    return <LoginPage onLogin={handleLogin} onGoToSignup={() => setAuthPage('signup')} />;
+  }
+
+  if (authPage === 'signup') {
+    return <SignupPage onSignup={handleSignup} onGoToLogin={() => setAuthPage('login')} />;
+  }
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
-      
+
       {/* Header Bar */}
       <Navbar
         activeTab={activeTab}
@@ -266,6 +293,7 @@ export default function App() {
         user={user}
         onOpenCreate={() => setIsCreateModalOpen(true)}
         onOpenSearch={() => setIsSearchModalOpen(true)}
+        onLogout={handleLogout}
       />
 
       {/* Main Active Tab View */}
